@@ -10,12 +10,9 @@ export function useLocation(manual: boolean) {
 
   const fetchLocation = async (cancelled?: { current: boolean }) => {
     try {
-      console.log('[useLocation] Requesting permission...');
       const { status } = await Location.requestForegroundPermissionsAsync();
-      console.log('[useLocation] Permission status:', status);
 
       if (status !== 'granted') {
-        console.log('[useLocation] Permission DENIED');
         setError('Location permission denied');
         setLoading(false);
         return;
@@ -24,20 +21,16 @@ export function useLocation(manual: boolean) {
       // Permission granted — clear any previous error
       setError(null);
 
-      console.log('[useLocation] Getting GPS position...');
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       if (cancelled?.current) return;
-      console.log('[useLocation] Got coords:', pos.coords.latitude, pos.coords.longitude);
 
       // Reverse geocode to get city name
       let name = `${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)}`;
       try {
-        console.log('[useLocation] Reverse geocoding...');
         const [geo] = await Location.reverseGeocodeAsync({
           latitude: pos.coords.latitude,
           longitude: pos.coords.longitude,
         });
-        console.log('[useLocation] Raw geo result:', JSON.stringify(geo));
 
         if (geo) {
           const friendly =
@@ -45,14 +38,12 @@ export function useLocation(manual: boolean) {
             [geo.city, geo.country].filter(Boolean).join(', ') ||
             [geo.region, geo.country].filter(Boolean).join(', ') ||
             geo.city || geo.region || geo.country;
-          console.log('[useLocation] Friendly name:', friendly);
           if (friendly) name = friendly;
         }
       } catch (geoErr) {
-        console.log('[useLocation] Reverse geocode FAILED:', geoErr);
+        if (__DEV__) console.log('[useLocation] Reverse geocode FAILED:', geoErr);
       }
 
-      console.log('[useLocation] Final location name:', name);
       setLocation({
         latitude: pos.coords.latitude,
         longitude: pos.coords.longitude,
@@ -61,7 +52,7 @@ export function useLocation(manual: boolean) {
       });
       setLoading(false);
     } catch (e: any) {
-      console.log('[useLocation] FATAL ERROR:', e.message);
+      if (__DEV__) console.log('[useLocation] FATAL ERROR:', e.message);
       if (!cancelled?.current) {
         setError(e.message || 'Failed to get location');
         setLoading(false);

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "PrayerApp",
-    "slug": "PrayerApp",
+    "name": "Waqt",
+    "slug": "waqt",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "prayerapp",
+    "scheme": "waqt",
     "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/images/splash-icon.png",
@@ -13,19 +13,27 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.prayerapp.app"
+      "supportsTablet": false,
+      "bundleIdentifier": "com.core7grid.waqt",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
-      "package": "com.prayerapp.app",
+      "package": "com.core7grid.waqt",
+      "versionCode": 1,
       "permissions": [
-        "android.permission.USE_EXACT_ALARM",
         "android.permission.SCHEDULE_EXACT_ALARM"
       ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#0B4F56",
+        "backgroundColor": "#0D7377",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png"
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -49,7 +57,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "PrayerApp uses your location to calculate accurate prayer times and Qibla direction."
+          "locationWhenInUsePermission": "Waqt uses your location to calculate accurate prayer times and Qibla direction."
         }
       ]
     ],
